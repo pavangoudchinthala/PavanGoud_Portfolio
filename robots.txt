@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pavangoudchinthala.github.io/PavanGoud_Portfolio/sitemap.xml
