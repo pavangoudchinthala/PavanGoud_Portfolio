@@ -49,7 +49,7 @@ footer {
 """, unsafe_allow_html=True)
 
 components.iframe(
-    "https://pavangoudchinthala.github.io/PavanGoud_Portfolio/?v=20261217",
+    "https://pavangoudchinthala.github.io/PavanGoud_Portfolio/?v=20261218",
     height=1000,
     scrolling=True
 )
