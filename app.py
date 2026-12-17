@@ -10,24 +10,40 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-.stApp {
-    margin: 0;
-    padding: 0;
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    height: 100dvh !important;
+    overflow: hidden !important;
 }
 
 .block-container {
     padding: 0 !important;
+    margin: 0 !important;
     max-width: 100% !important;
 }
 
 iframe {
-    width: 100% !important;
-    height: 100vh !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
     border: none !important;
 }
 
 header[data-testid="stHeader"] {
-    display: none;
+    display: none !important;
+}
+
+footer {
+    display: none !important;
 }
 </style>
 """, unsafe_allow_html=True)
