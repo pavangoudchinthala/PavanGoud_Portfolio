@@ -471,99 +471,94 @@
 
 
 
+
 <!-- ======= Resume Section ======= -->
 <section id="resume" class="resume">
   <div class="container">
 
-    <!-- Section Title -->
     <div class="section-title">
       <h2>Resume</h2>
     </div>
 
     <div class="row justify-content-center">
-      <div class="col-lg-10" data-aos="fade-up">
+      <div class="col-lg-10">
 
-        <div class="resume-item text-center">
+        <!-- Resume Buttons -->
+        <div style="display:flex;
+                    justify-content:center;
+                    align-items:center;
+                    flex-wrap:wrap;
+                    gap:15px;
+                    margin-bottom:15px;">
 
-          <h4>My Resume</h4>
+          <a href="assets/resume/Pavan_Goud_Resume.pdf?v=5"
+             download="Pavan_Goud_Resume.pdf"
+             class="download-btn">
+            ⬇ Download Resume
+          </a>
 
-          <!-- Download Resume Button -->
-          <div class="resume-download-wrapper">
-            <a href="assets/resume/Pavan_Goud_Resume.pdf" download
-               class="download-btn"
-               target="_blank"
-               rel="noopener noreferrer">
-              ⬇ Download Resume
-            </a>
-          </div>
-
-          <!-- Resume Preview -->
-          <div id="resume-viewer"
-               style="text-align:center; padding:10px;">
-          
-            <button onclick="openResumeFullscreen()"
-                    class="download-btn"
-                    style="margin-bottom:15px; border:none; cursor:pointer;">
-              ⛶ Full Screen
-            </button>
-          
-            <div id="pdf-container"
-                 style="background:#091d30; padding:12px;
-                        border-radius:12px; overflow:auto;
-                        text-align:center;">
-          
-              <canvas id="resume-canvas"
-                      style="display:block; margin:auto;
-                             max-width:100%; height:auto;
-                             max-height:65vh; object-fit:contain;
-                             background:white;">
-              </canvas>
-          
-            </div>
-          
-            <p style="margin-top:10px;">
-              Page 1 of 1
-            </p>
-          
-          </div>
-          
-          <script type="module">
-            import * as pdfjsLib from
-              "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
-          
-            pdfjsLib.GlobalWorkerOptions.workerSrc =
-              "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
-          
-            const pdfUrl =
-              "assets/resume/Pavan_Goud_Resume.pdf?v=4";
-          
-            window.openResumeFullscreen = function () {
-              window.open(pdfUrl, "_blank", "noopener");
-            };
-          
-            try {
-              const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
-              const page = await pdf.getPage(1);
-              const viewport = page.getViewport({ scale: 3 });
-          
-              const canvas = document.getElementById("resume-canvas");
-          
-              canvas.width = viewport.width;
-              canvas.height = viewport.height;
-          
-              await page.render({
-                canvasContext: canvas.getContext("2d"),
-                viewport: viewport
-              }).promise;
-          
-            } catch (error) {
-              document.getElementById("pdf-container").textContent =
-                "Preview unavailable. Please open or download the PDF.";
-              console.error(error);
-            }
-          </script>
+          <a href="assets/resume/Pavan_Goud_Resume.pdf?v=5"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="download-btn">
+            ⛶ Full Screen
+          </a>
 
         </div>
+
+        <!-- Complete PDF Preview -->
+        <div id="pdf-container"
+             style="text-align:center;
+                    padding:5px;
+                    border-radius:12px;">
+
+          <canvas id="resume-canvas"
+                  style="display:block;
+                         margin:0 auto;
+                         width:auto;
+                         height:auto;
+                         max-width:100%;
+                         max-height:calc(100dvh - 280px);
+                         object-fit:contain;
+                         background:white;
+                         border-radius:4px;
+                         box-shadow:0 8px 30px rgba(0,0,0,0.35);">
+          </canvas>
+
+        </div>
+
+        <script type="module">
+          import * as pdfjsLib from
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
+
+          pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+
+          const pdfUrl =
+            "assets/resume/Pavan_Goud_Resume.pdf?v=5";
+
+          try {
+            const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+            const page = await pdf.getPage(1);
+            const viewport = page.getViewport({ scale: 3 });
+
+            const canvas =
+              document.getElementById("resume-canvas");
+
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            await page.render({
+              canvasContext: canvas.getContext("2d"),
+              viewport: viewport
+            }).promise;
+
+          } catch (error) {
+            document.getElementById("pdf-container").textContent =
+              "Preview unavailable. Please download the resume.";
+            console.error(error);
+          }
+        </script>
 
       </div>
     </div>
@@ -571,6 +566,7 @@
   </div>
 </section>
 <!-- End Resume Section -->
+
 
 
 
