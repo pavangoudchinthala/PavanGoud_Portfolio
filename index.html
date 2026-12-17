@@ -500,12 +500,34 @@
 
           <!-- Resume Preview -->
           <div id="resume-viewer"
-     style="width:100%; overflow:auto;">
-  <canvas id="resume-canvas"
-          style="width:100%; height:auto; border-radius:12px;">
-  </canvas>
-</div>
-
+               style="text-align:center; padding:10px;">
+          
+            <button onclick="openResumeFullscreen()"
+                    class="download-btn"
+                    style="margin-bottom:15px; border:none; cursor:pointer;">
+              ⛶ Full Screen
+            </button>
+          
+            <div id="pdf-container"
+                 style="background:#091d30; padding:12px;
+                        border-radius:12px; overflow:auto;
+                        text-align:center;">
+          
+              <canvas id="resume-canvas"
+                      style="display:block; margin:auto;
+                             max-width:100%; height:auto;
+                             max-height:65vh; object-fit:contain;
+                             background:white;">
+              </canvas>
+          
+            </div>
+          
+            <p style="margin-top:10px;">
+              Page 1 of 1
+            </p>
+          
+          </div>
+          
           <script type="module">
             import * as pdfjsLib from
               "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
@@ -513,23 +535,33 @@
             pdfjsLib.GlobalWorkerOptions.workerSrc =
               "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
           
-            const pdf = await pdfjsLib.getDocument(
-              "assets/resume/Pavan_Goud_Resume.pdf?v=3"
-            ).promise;
+            const pdfUrl =
+              "assets/resume/Pavan_Goud_Resume.pdf?v=4";
           
-            const page = await pdf.getPage(1);
-            const viewport = page.getViewport({ scale: 2.5 });
+            window.openResumeFullscreen = function () {
+              window.open(pdfUrl, "_blank", "noopener");
+            };
           
-            const canvas = document.getElementById("resume-canvas");
-            const context = canvas.getContext("2d");
+            try {
+              const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+              const page = await pdf.getPage(1);
+              const viewport = page.getViewport({ scale: 3 });
           
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
+              const canvas = document.getElementById("resume-canvas");
           
-            await page.render({
-              canvasContext: context,
-              viewport: viewport
-            }).promise;
+              canvas.width = viewport.width;
+              canvas.height = viewport.height;
+          
+              await page.render({
+                canvasContext: canvas.getContext("2d"),
+                viewport: viewport
+              }).promise;
+          
+            } catch (error) {
+              document.getElementById("pdf-container").textContent =
+                "Preview unavailable. Please open or download the PDF.";
+              console.error(error);
+            }
           </script>
 
         </div>
